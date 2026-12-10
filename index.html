@@ -2845,7 +2845,7 @@ async function loadCloudData(){
     const categories=new Map((categoriesResult.data||[]).map(c=>[c.id,c.name]));
     db.categories=(categoriesResult.data||[]).map(c=>({id:c.id,name:c.name})).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
     const normalizeProject=p=>({
-      id:p.id,name:p.name||p.project_name||'',desc:p.description||p.project_description||'',
+      id:p.id||p.project_id,name:p.name||p.project_name||'',desc:p.description||p.project_description||'',
       status:p.status||p.project_status||'Planejado',due:p.due_date||p.project_due_date||'',
       userId:p.user_id||p.project_creator_id||'',creatorName:p.creatorName||p.project_creator_name||'',
       assignmentRows:[],assignedTaskIds:[]
